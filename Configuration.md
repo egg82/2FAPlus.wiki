@@ -88,6 +88,8 @@ otp:
 
 The "digits" is how many numbers will be generated with OTP (6 is usually a good default). The "issuer" is the name that will appear on OTP apps.
 
+## 2FA
+
 ### Ignore list
 The "ignore" list is a list of IPs or UUIDs that bypass 2FA. This will skip checking for any player that connects from any IP defined here, or any player with a UUID defined here.
 
