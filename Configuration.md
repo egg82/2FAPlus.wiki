@@ -91,6 +91,33 @@ otp:
 The "issuer" is the name that will appear on OTP apps such as the ones listed above.
 
 ## 2FA
+the "2fa" section is the main body of the plugin's work. It specifies exactly how the plugin will protect your server. 2FA+ will protect player logins, commands, and world interactions by default.
+
+### Login
+By default, 2FA+ protects your server from rogue logins by players and staff who should be authenticated. This is intended as a "first-time setup" so you can get the plugin properly configured before your server is attacked.
+
+When a player or staff logs in and successfully authenticates, their IP is logged and stored for a certain amount of time. This allows the plugin to automatically authenticate a player who logs in repeatedly without them needing to re-authenticate using their device every time they do so. If the player's IP changes (vacation, dynamic updates, etc) they will need to re-authenticate once again. This prevents attackers from "riding" on a pre-authenticated player.
+
+The system keeps track of all IPs used to authenticate, so if a player authenticates from their home and then goes on vacation for a few days, they will still be authenticated at their home when they return.
+
+```YAML
+2fa:
+  ip-lifetime: '30days'
+  force-auth: true
+  no-auth-kick-message: '&cPlease set up 2FA with your admin team before logging in!'
+  max-attempts: 3
+  too-many-attempts-kick-message: '&cYou have attempted 2FA too many times!'
+```
+
+The "ip-lifetime" is how long to store the player's IP for automatic authentication. The default is 30 days, which means a player (or staff) will only need to authenticate once a month as long as they don't change locations.
+
+"force-auth" can go one of two ways. If it's set to "true" (default) the plugin will force ALL players that log into the server to authenticate. If a player doesn't have 2FA enabled, they will be kicked. If it's set to "false", then the plugin will only authenticate players who have 2FA set up and enabled. It will allow all players to log in, and any that have 2FA set up will be requested to enter their 2FA code.
+
+"max-attempts" is the maximum number of 2FA attempts a player can do before the system kicks them from the server. This prevents brute-forcing of 2FA codes.
+
+### Commands
+
+### Interactions
 
 ### Ignore list
 The "ignore" list is a list of IPs or UUIDs that bypass 2FA. This will skip checking for any player that connects from any IP defined here, or any player with a UUID defined here.
