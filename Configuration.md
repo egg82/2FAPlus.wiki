@@ -116,7 +116,7 @@ The "ip-lifetime" is how long to store the player's IP for automatic authenticat
 "max-attempts" is the maximum number of 2FA attempts a player can do before the system kicks them from the server. This prevents brute-forcing of 2FA codes.
 
 ### Commands
-2FA+ also protects certain commands from being run without first authenticating. When a player runs a protected command (defined in the config) the system will ask them to authenticate. If the player runs another protected command within the defined "verification lifetime" the plugin will not ask for authentication again and will "refresh" their personal "verification time" back to the configured value. After the verification lifetime expires, the player will be asked to re-authenticate when running a protected command.
+2FA+ also protects certain commands from being run without first authenticating. When a player runs a protected command (defined in the config) the system will ask them to authenticate. If the player runs another protected command within the defined "verification lifetime" the plugin will not ask for authentication again and will reset their verification countdown/timer. After the verification lifetime expires, the player will be asked to re-authenticate when running a protected command.
 
 This system prevents an entire class of attacks that was previously exploited multiple times through "command books" and similar attacks.
 
