@@ -91,7 +91,7 @@ stats:
   usage: true
   errors: true
 ```
-This section defines whether or not the plugin checks for updates, and whether or not players with the "avpn.admin" permission node are notified of updates on login.
+This section defines whether or not the plugin checks for updates, and whether or not players with the "2faplus.admin" permission node are notified of updates on login.
 ```YAML
 update:
   check: true
