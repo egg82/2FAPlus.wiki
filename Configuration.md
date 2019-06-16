@@ -62,12 +62,46 @@ rabbitmq:
   password: 'guest'
 ```
 
-The "ignore" list is a list of IPs to ignore when deciding to check players. This will skip checking for any player that connects from any IP defined here.
+## Services
+2FA+ uses multiple services in order to give you options for setting 2-factor authentication up for your server.
+
+### Authy
+[Authy](https://authy.com/) is the easiest to set up and most convenient for your staff and players. It's multi-platform and is extremely easy to use. The downside is it's a little bit harder to add a new user to the plugin. (requires knowing the player's phone number)
+
+The Authy services requires creating an API key at https://www.twilio.com/docs/authy/twilioauth-sdk/quickstart/obtain-authy-api-key and then adding that key into the "authy" section of the config.
+```YAML
+authy:
+  key: ''
+```
+
+### OTP
+OTP ([TOTP](https://tools.ietf.org/html/rfc6238) and [HOTP](https://tools.ietf.org/html/rfc4226)) is slightly more difficult to set up and will be slightly less convenient for staff and players. The upside is that's it's very easy to register a new player with the system, and once set up on the player's end it's easy to use as well.
+
+OTP is standard and supported by all major 2FA apps such as [Google Authenticator](https://play.google.com/store/apps/details?id=com.google.android.apps.authenticator2&hl=en_US), [Duo](https://duo.com/), the [Authy app](https://authy.com/), and more.
+
+OTP comes enabled by default, but you may wish to change the issuer to your server/network's name and/or digits to a reasonable number of your choice.
+```YAML
+otp:
+  digits: 6
+  issuer: '2FAPlus'
+```
+
+The "digits" is how many numbers will be generated with OTP (6 is usually a good default). The "issuer" is the name that will appear on OTP apps.
+
+### Ignore list
+The "ignore" list is a list of IPs or UUIDs that bypass 2FA. This will skip checking for any player that connects from any IP defined here, or any player with a UUID defined here.
+
+### WARNING
+
+**Adding to this  list will SIGNIFICANTLY decrease security, since anyone connecting from these IPs (or with these UUIDs) will completely bypass the system. Seriously, think long and hard before using this list.**
+
+**By using this plugin, you are trading some convenience for security. By trading some of that back all you've done is gained the worst of both worlds.**
 ```YAML
   ignore:
   - '127.0.0.1'
   - 'localhost'
   - '::1'
+# - '069a79f4-44e9-4726-a5be-fca90e38aaf5' #Notch
 ```
 
 ## General
