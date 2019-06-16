@@ -1,0 +1,38 @@
+Contents
+---
+* [Home](https://github.com/egg82/2FAPlus/wiki)
+* Why 2FA+?
+
+### Setup
+* [Installation](https://github.com/egg82/2FAPlus/wiki/Installation)
+  * [Single](https://github.com/egg82/2FAPlus/wiki/Installation#Single)
+  * [Network](https://github.com/egg82/2FAPlus/wiki/Installation#Network)
+    * [Syncing data between servers](https://github.com/egg82/2FAPlus/wiki/Installation#syncing-data-between-servers)
+  * [Storage](https://github.com/egg82/2FAPlus/wiki/Installation#Storage)
+  * [Requirements](https://github.com/egg82/2FAPlus/wiki/Installation#Requirements)
+  * [Compatibility](https://github.com/egg82/2FAPlus/wiki/Installation#Compatibility)
+* Usage
+* [Configuration](https://github.com/egg82/2FAPlus/wiki/Configuration)
+  * [Storage](https://github.com/egg82/2FAPlus/wiki/Configuration#Storage)
+  * [Redis/RabbitMQ](https://github.com/egg82/2FAPlus/wiki/Configuration#RedisRabbitMQ)
+  * [Services](https://github.com/egg82/2FAPlus/wiki/Configuration#Services)
+    * [Authy](https://github.com/egg82/2FAPlus/wiki/Configuration#Authy)
+    * [OTP](https://github.com/egg82/2FAPlus/wiki/Configuration#OTP)
+  * [2FA](https://github.com/egg82/2FAPlus/wiki/Configuration#2FA)
+    * [Login](https://github.com/egg82/2FAPlus/wiki/Configuration#Login)
+    * [Commands](https://github.com/egg82/2FAPlus/wiki/Configuration#Commands)
+    * [Interactions](https://github.com/egg82/2FAPlus/wiki/Configuration#Interactions)
+  * [General](https://github.com/egg82/2FAPlus/wiki/Configuration#General)
+* Commands
+* Permissions
+* FAQ
+  * Sources
+  * Errors
+
+### Features
+* Plugin Support
+  * PLAN
+  * PlaceholderAPI
+
+### Developers
+* [API](https://github.com/egg82/2FAPlus/wiki/API)
