@@ -140,7 +140,7 @@ This system prevents an entire class of attacks that was previously exploited mu
   - 'tfa'
 ```
 
-"verification-lifetime" is how long the player will stay verified for once a player runs a protected command and successfully authenticated themselves. This will allow the player to run another protected command within that time limit without needing to authenticate again. The timer will "refresh" every time a protected command is run.
+"verification-lifetime" is how long the player will stay verified for once a player runs a protected command and successfully authenticated themselves. This will allow the player to run another protected command within that time limit without needing to authenticate again. The timer will reset every time a protected command is run.
 
 "command-list" is the commands that are protected from 2FA. The command are protected in both normal form and ":" form. For example, if you add "back" to the list, it will protect both "/back" and "/essentials:back"
 
