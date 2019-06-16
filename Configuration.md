@@ -63,30 +63,32 @@ rabbitmq:
 ```
 
 ## Services
-2FA+ uses multiple services in order to give you options for setting 2-factor authentication up for your server.
+2FA+ uses multiple services to give you more options for setting 2-factor auth up for your server.
 
 ### Authy
-[Authy](https://authy.com/) is the easiest to set up and most convenient for your staff and players. It's multi-platform and is extremely easy to use. The downside is it's a little bit harder to add a new user to the plugin. (requires knowing the player's phone number)
+[Authy](https://authy.com/) is the easiest to set up and most convenient for your staff and players. It's a multi-platform project and is extremely easy to use. The downside is it's a little bit harder to add a new user to the plugin. (requires knowing the player's phone number)
 
-The Authy services requires creating an API key at https://www.twilio.com/docs/authy/twilioauth-sdk/quickstart/obtain-authy-api-key and then adding that key into the "authy" section of the config.
+The Authy services requires [creating an API key](https://www.twilio.com/docs/authy/twilioauth-sdk/quickstart/obtain-authy-api-key) and then adding that key into the "authy" section of the config.
 ```YAML
 authy:
   key: ''
 ```
 
 ### OTP
-OTP ([TOTP](https://tools.ietf.org/html/rfc6238) and [HOTP](https://tools.ietf.org/html/rfc4226)) is slightly more difficult to set up and will be slightly less convenient for staff and players. The upside is that's it's very easy to register a new player with the system, and once set up on the player's end it's easy to use as well.
+OTP ([TOTP](https://tools.ietf.org/html/rfc6238) and [HOTP](https://tools.ietf.org/html/rfc4226)) is slightly more difficult to set up and will be only very slightly less convenient for staff and players. The upside is that's it's very easy to register a new player with the system, and once set up on the player's end it's easy to use as well.
 
 OTP is standard and supported by all major 2FA apps such as [Google Authenticator](https://play.google.com/store/apps/details?id=com.google.android.apps.authenticator2&hl=en_US), [Duo](https://duo.com/), the [Authy app](https://authy.com/), and more.
 
-OTP comes enabled by default, but you may wish to change the issuer to your server/network's name and/or digits to a reasonable number of your choice.
+OTP comes enabled by default, but you may wish to change the "issuer" to your server/network's name. You may also wish to change the "digits" to a reasonable number of your choice.
 ```YAML
 otp:
   digits: 6
   issuer: '2FAPlus'
 ```
 
-The "digits" is how many numbers will be generated with OTP (6 is usually a good default). The "issuer" is the name that will appear on OTP apps.
+"digits" is how many numbers will be generated with OTP (6 is usually a good default). For example, 6 will generate a code like "123 456", 7 will generate a code like "12 345 67", and so on.
+
+The "issuer" is the name that will appear on OTP apps such as the ones listed above.
 
 ## 2FA
 
