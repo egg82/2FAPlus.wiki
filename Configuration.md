@@ -175,7 +175,7 @@ In order to do the things configured under the "freeze" section in the config, t
 
 "blocks" prevents the player from breaking or placing blocks until they authenticate themselves.
 
-"move" prevent the player from moving (but NOT falling!) until they are authenticated.
+"move" will prevent the player from moving (but NOT falling!) until they are authenticated.
 
 ### Ignore list
 The "ignore" list is a list of IPs or UUIDs that bypass 2FA. This will skip checking for any player that connects from any IP defined here, or any player with a UUID defined here.
