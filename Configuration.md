@@ -118,7 +118,7 @@ The "ip-lifetime" is how long to store the player's IP for automatic authenticat
 ### Commands
 2FA+ also protects certain commands from being run without first authenticating. When a player runs a protected command (defined in the config) the system will ask them to authenticate. If the player runs another protected command within the defined "verification lifetime" the plugin will not ask for authentication again and will reset their verification countdown/timer. After the verification lifetime expires, the player will be asked to re-authenticate when running a protected command.
 
-This system prevents an entire class of attacks that was previously exploited multiple times through "command books" and similar attacks.
+This system prevents an entire class of attacks that were previously exploited multiple times through "command books" and similar attacks.
 
 ```YAML
 2fa:
@@ -145,6 +145,37 @@ This system prevents an entire class of attacks that was previously exploited mu
 "command-list" is the commands that are protected from 2FA. The command are protected in both normal form and ":" form. For example, if you add "back" to the list, it will protect both "/back" and "/essentials:back"
 
 ### Interactions
+Finally, 2FA+ prevents players from interacting with or changing the world around them without first authenticating. This will prevent high-level staff or players with trust from permanently damaging builds, stealing from locked chests, successfully posing as the real player in chat, and more.
+
+In order to do the things configured under the "freeze" section in the config, the player or staff will first have to authenticate using the plugin.
+
+```YAML
+  freeze:
+    command: true
+    chat: true
+    interact: true
+    attack: true
+    inventory: true
+    drops: true
+    blocks: true
+    move: true
+```
+
+"command" will stop the player from running ANY command until authenticated.
+
+"chat" will stop the player from talking in chat without first authenticating.
+
+"interact" will prevent the player from interacting with things (levers, doors, camels, etc) until authenticated.
+
+"attack" will prevent the player form attacking or killing anything until authenticated.
+
+"inventory" will prevent the player from messing with anything in their (or others) inventories without first being authenticated.
+
+"drops" prevents the player from dropping items on the ground without being authenticated.
+
+"blocks" prevents the player from breaking or placing blocks until they authenticate themselves.
+
+"move" prevent the player from moving (but NOT falling!) until they are authenticated.
 
 ### Ignore list
 The "ignore" list is a list of IPs or UUIDs that bypass 2FA. This will skip checking for any player that connects from any IP defined here, or any player with a UUID defined here.
