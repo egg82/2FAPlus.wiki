@@ -22,6 +22,7 @@ Contents
     * [Login](https://github.com/egg82/2FAPlus/wiki/Configuration#Login)
     * [Commands](https://github.com/egg82/2FAPlus/wiki/Configuration#Commands)
     * [Interactions](https://github.com/egg82/2FAPlus/wiki/Configuration#Interactions)
+    * [Ignore List](https://github.com/egg82/2FAPlus/wiki/Configuration#ignore-list)
   * [General](https://github.com/egg82/2FAPlus/wiki/Configuration#General)
 * Commands
 * Permissions
