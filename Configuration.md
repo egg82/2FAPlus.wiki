@@ -111,11 +111,38 @@ The system keeps track of all IPs used to authenticate, so if a player authentic
 
 The "ip-lifetime" is how long to store the player's IP for automatic authentication. The default is 30 days, which means a player (or staff) will only need to authenticate once a month as long as they don't change locations.
 
-"force-auth" can go one of two ways. If it's set to "true" (default) the plugin will force ALL players that log into the server to authenticate. If a player doesn't have 2FA enabled, they will be kicked. If it's set to "false", then the plugin will only authenticate players who have 2FA set up and enabled. It will allow all players to log in, and any that have 2FA set up will be requested to enter their 2FA code.
+"force-auth" can go one of two ways. If it's set to "true" (default) the plugin will force ALL players that log into the server to authenticate. If a player doesn't have 2FA enabled, they will be kicked with the defined message in the config. If it's set to "false", then the plugin will only authenticate players who have 2FA set up and enabled. It will allow all players to log in, and any that have 2FA set up will be requested to enter their 2FA code.
 
 "max-attempts" is the maximum number of 2FA attempts a player can do before the system kicks them from the server. This prevents brute-forcing of 2FA codes.
 
 ### Commands
+2FA+ also protects certain commands from being run without first authenticating. When a player runs a protected command (defined in the config) the system will ask them to authenticate. If the player runs another protected command within the defined "verification lifetime" the plugin will not ask for authentication again and will "refresh" their personal "verification time" back to the configured value. After the verification lifetime expires, the player will be asked to re-authenticate when running a protected command.
+
+This system prevents an entire class of attacks that was previously exploited multiple times through "command books" and similar attacks.
+
+```YAML
+2fa:
+  verification-lifetime: '3minutes'
+  command-list:
+  - 'op'
+  - 'deop'
+  - 'lp'
+  - 'luckperms'
+  - 'perms'
+  - 'permissions'
+  - 'perm'
+  - 'pex'
+  - 'gm'
+  - 'groupmanager'
+  - '2faplus'
+  - 'tfaplus'
+  - '2fa'
+  - 'tfa'
+```
+
+"verification-lifetime" is how long the player will stay verified for once a player runs a protected command and successfully authenticated themselves. This will allow the player to run another protected command within that time limit without needing to authenticate again. The timer will "refresh" every time a protected command is run.
+
+"command-list" is the commands that are protected from 2FA. The command are protected in both normal form and ":" form. For example, if you add "back" to the list, it will protect both "/back" and "/essentials:back"
 
 ### Interactions
 
