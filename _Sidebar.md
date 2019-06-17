@@ -11,7 +11,7 @@ Contents
   * [Storage](https://github.com/egg82/2FAPlus/wiki/Installation#Storage)
   * [Requirements](https://github.com/egg82/2FAPlus/wiki/Installation#Requirements)
   * [Compatibility](https://github.com/egg82/2FAPlus/wiki/Installation#Compatibility)
-* Usage
+* [Usage](https://github.com/egg82/2FAPlus/wiki/Usage)
 * [Configuration](https://github.com/egg82/2FAPlus/wiki/Configuration)
   * [Storage](https://github.com/egg82/2FAPlus/wiki/Configuration#Storage)
   * [Redis/RabbitMQ](https://github.com/egg82/2FAPlus/wiki/Configuration#RedisRabbitMQ)
