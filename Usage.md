@@ -30,7 +30,7 @@ If you're currently logged into the server and have free space in your inventory
 
 If, for whatever reason, you don't have access to the map then when you register yourself 2FA+ will also give you a key in chat. Most apps will have a "manual activation" or something similar. Give the new addition a "service" and "account" name of your choice, and type the key in exactly as the system gave it to you. You're done!
 
-**Keep the map and this key secret, as anyone with this information can use those to impersonate you.**
+**Keep the map and key secret, as anyone with this information can use those to authenticate as you.**
 
 ## HOTP with hardware key
 
