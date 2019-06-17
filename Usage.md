@@ -7,6 +7,8 @@ Finally, all you need to do is run `2faplus register authy` to register your pho
 
 The Authy app will generate new codes periodically. When you log in or use a command, just use whatever code happens to be on your device's screen at that time.
 
+You will need repeat this for everyone that wishes to use Authy.
+
 ## HOTP/TOTP with app
 
 ## HOTP with hardware key
