@@ -107,6 +107,7 @@ The system keeps track of all IPs used to authenticate, so if a player authentic
   no-auth-kick-message: '&cPlease set up 2FA with your admin team before logging in!'
   max-attempts: 3
   too-many-attempts-kick-message: '&cYou have attempted 2FA too many times!'
+  too-many-attempts-command: ''
 ```
 
 The "ip-lifetime" is how long to store the player's IP for automatic authentication. The default is 30 days, which means a player (or staff) will only need to authenticate once a month as long as they don't change locations.
@@ -114,6 +115,16 @@ The "ip-lifetime" is how long to store the player's IP for automatic authenticat
 "force-auth" can go one of two ways. If it's set to "true" (default) the plugin will force ALL players that log into the server to authenticate. If a player doesn't have 2FA enabled, they will be kicked with the defined message in the config. If it's set to "false", then the plugin will only authenticate players who have 2FA set up and enabled. It will allow all players to log in, and any that have 2FA set up will be requested to enter their 2FA code.
 
 "max-attempts" is the maximum number of 2FA attempts a player can do before the system kicks them from the server. This prevents brute-forcing of 2FA codes.
+
+The "too-many-attempts-X" configs are for telling 2FA+ what to do after too many authentication attempts. By default, the plugin will simply kick the player. You may wish to change this behavior, however.
+
+When the "too-many-attempts-kick-message" is set the plugin will kick the player with the defined message.
+
+When the "too-many-attempts-command" is set the plugin will run the command specified **as the console user**. You may use "%player%" in place of the player's real name, and "%uuid%" in place of the player's UUID when creating the command to be run.
+
+If both are set, the command will always run **before** the player is kicked.
+
+If you set "too-many-attempts-kick-message" to an empty value 2FA+ won't kick players. Similarly, if you set the "too-many-attempts-command" to an empty string the system won't run any command.
 
 ### Commands
 2FA+ also protects certain commands from being run without first authenticating. When a player runs a protected command (defined in the config) the system will ask them to authenticate. If the player runs another protected command within the defined "verification lifetime" the plugin will not ask for authentication again and will reset their verification countdown/timer. After the verification lifetime expires, the player will be asked to re-authenticate when running a protected command.
