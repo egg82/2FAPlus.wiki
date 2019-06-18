@@ -33,6 +33,9 @@ If, for whatever reason, you don't have access to the map then when you register
 **Keep the map and key secret, as anyone with either of those items can use them to authenticate as you.**
 
 ## HOTP with hardware key
+Hardware keys are complicated (as they're very low-level and intended to be) but you can get 2FA+ to work with one if you do a little tweaking to the HOTP key the plugin gives you. Let's walk through this step-by-step.
+
+You'll have to go to [Cryptii](https://cryptii.com/) for this one.
 
 ## HOTP syncing
 Because of the way HOTP works (counter-based) it means both the client and the server have to have the same "counter" value for the system to work. 2FA+ tries to make small adjustments to its own value if it sees something's off, but if you get too far ahead then none of your codes will work.
