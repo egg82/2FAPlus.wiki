@@ -32,6 +32,8 @@ If, for whatever reason, you don't have access to the map then when you register
 
 **Keep the map and key secret, as anyone with either of those items can use them to authenticate as you.**
 
+Your app will either generate new codes periodically, or generate a new one whenever you copy a code (depending on TOTP or HOTP choice respectively). When you log in or use a command, just use whatever code happens to be on your device's screen at that time.
+
 ## HOTP with hardware key
 Hardware keys are complicated (as they're very low-level and intended to be) but you can get 2FA+ to work with one if you do a little tweaking to the HOTP key the plugin gives you. Let's walk through this step-by-step.
 
