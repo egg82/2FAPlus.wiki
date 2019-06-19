@@ -1,12 +1,12 @@
 ## Single
 This section is for single servers. "Single servers" are servers that are not intended to be hooked into a network, put behind a proxy, or interact with other game servers in any other way.
 
-To set 2FA+ up for a single server, simply drop the jar into your "plugins" folder. The auto-generated configuration should default to reasonable values for you, but you may modify it if you wish using the configuration guide [here](https://github.com/egg82/2FAPlus/wiki/Configuration).
+To set 2FA+ up for a single server, simply drop the jar into your "plugins" folder. The auto-generated configuration should mostly default to reasonable values for you, but you **will** need to set the plugin up using the configuration guide [here](https://github.com/egg82/2FAPlus/wiki/Configuration).
 
 ## Network
 This section is for servers that are intended to be hooked into a network, set behind a proxy, or interact with other game servers.
 
-To set 2FA+ up for a network, drop the jar into the plugins folder and restart the server. Once the server has started up, modify the configuration file to use MySQL instead of SQLite. RabbitMQ and/or Redis are optional but highly recommended if you have multiple servers. You may find more information on modifying the configuration using the configuration guide [here](https://github.com/egg82/2FAPlus/wiki/Configuration).
+To set 2FA+ up for a network, drop the jar into the plugins folder and restart the server. Once the server has started up, modify the configuration file to use MySQL instead of SQLite. RabbitMQ and/or Redis are optional but highly recommended if you have multiple servers. You **will** still need to set the plugin up using the configuration guide [here](https://github.com/egg82/2FAPlus/wiki/Configuration).
 
 ### Syncing data between servers
 In order for data to sync, you **must** be using a remote database option (outlined in the [Storage](https://github.com/egg82/2FAPlus/wiki/Installation#Storage) section below) **and/or** a stable Redis.
