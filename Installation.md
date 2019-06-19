@@ -1,7 +1,7 @@
 ## Single
 This section is for single servers. "Single servers" are servers that are not intended to be hooked into a network, put behind a proxy, or interact with other game servers in any other way.
 
-To set 2FA+ up for a single server, simply drop the jar into your "plugins" folder. The auto-generated configuration should mostly default to reasonable values for you, but you **will** need to set the plugin up using the configuration guide [here](https://github.com/egg82/2FAPlus/wiki/Configuration).
+To set 2FA+ up for a single server, drop the jar into your "plugins" folderand restart the server. Once the server has started up you can modify the configuration. The auto-generated configuration should mostly default to reasonable values for you, but you **will** need to set the plugin up using the configuration guide [here](https://github.com/egg82/2FAPlus/wiki/Configuration).
 
 ## Network
 This section is for servers that are intended to be hooked into a network, set behind a proxy, or interact with other game servers.
