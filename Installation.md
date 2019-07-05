@@ -31,7 +31,7 @@ Currently, the options are:
 The current default is `SQLite`.
 
 ## Requirements
-Anti-VPN has just a couple of requirements. The *vast* majority of servers will meet these requirements already.
+2FA+ has just a couple of requirements. The *vast* majority of servers will meet these requirements already.
 
 **tl;dr**
 * You need Java 8 or greater
